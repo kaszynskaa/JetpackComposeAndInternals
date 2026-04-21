@@ -22,14 +22,32 @@ import dev.jorgecastillo.compose.app.models.Speaker
 import dev.jorgecastillo.compose.app.ui.theme.ComposeAndInternalsTheme
 
 @Composable
-fun LazySpeakersScreen(speakers: List<Speaker>) {
-    
-}
-
-@Composable
-@Preview(showBackground = true)
-private fun LazySpeakersScreenPreview() {
-    ComposeAndInternalsTheme {
-        LazySpeakersScreen(speakers = FakeSpeakerRepository().getSpeakers())
+fun LazySpeakersScreen(
+    speakers: List<Speaker>
+) {
+    Scaffold(
+        topBar = {
+            TopAppBar(
+                title = { Text("Speakers") }
+            )
+        },
+        floatingActionButton = {
+            FloatingActionButton(onClick = {}) {
+                Icon(
+                    imageVector = Icons.Default.Add,
+                    contentDescription = "Add speaker"
+                )
+            }
+        }
+    ) { padding ->
+        LazyColumn(
+            modifier = Modifier
+                .padding(padding)
+                .testTag("SpeakersList")
+        ) {
+            items(speakers) { speaker ->
+                SpeakerCard(speaker)
+            }
+        }
     }
 }

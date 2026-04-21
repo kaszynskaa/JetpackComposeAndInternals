@@ -36,9 +36,30 @@ import dev.jorgecastillo.compose.app.ui.theme.ComposeAndInternalsTheme
  * This exercise is not validated. You can validate your own implementation by checking the
  * reference image. If it does not match the image, feel free to post your questions in the channel.
  */
+
 fun Modifier.circledRainbowBorder(strokeWidth: Float): Modifier =
     drawWithContent {
 
+        val radius = size.minDimension / 2f
+        val stroke = Stroke(width = strokeWidth)
+
+        // White circle background
+        drawCircle(
+            color = Color.White,
+            radius = radius
+        )
+
+        // Draw the original content
+        drawContent()
+
+        // Rainbow (gradient) circle border
+        drawCircle(
+            brush = Brush.linearGradient(
+                colors = listOf(Color.Magenta, Color.Cyan)
+            ),
+            radius = radius - strokeWidth / 2f,
+            style = stroke
+        )
     }
 
 @Preview
@@ -52,3 +73,4 @@ private fun CircledRainbowBorderPreview() {
         }
     }
 }
+

@@ -40,12 +40,68 @@ import dev.jorgecastillo.compose.app.ui.theme.ComposeAndInternalsTheme
 
 @Composable
 fun SpeakersScreen(speakers: List<Speaker>) {
-
+    Scaffold(
+        topBar = {
+            TopAppBar(
+                title = { Text("Speakers") }
+            )
+        },
+        floatingActionButton = {
+            FloatingActionButton(onClick = {}) {
+                Icon(
+                    imageVector = Icons.Default.Add,
+                    contentDescription = "Add speaker"
+                )
+            }
+        }
+    ) { padding ->
+        Column(
+            modifier = Modifier
+                .padding(padding)
+                .padding(bottom = dimensionResource(id = R.dimen.spacing_xlarge))
+                .verticalScroll(rememberScrollState())
+                .testTag("SpeakersList")
+        ){
+            speakers.forEach { speaker ->
+                SpeakerCard(speaker)
+            }
+        }
+    }
 }
 
 @Composable
-fun SpeakerCard(speaker: Speaker, onClick: (Speaker) -> Unit = {}) {
-    
+fun SpeakerCard(speaker: Speaker) {
+    Card(
+        modifier = Modifier
+            .fillMaxWidth()
+            .padding(dimensionResource(id = R.dimen.spacing_small))
+    ) {
+        Row(
+            modifier = Modifier
+                .padding(dimensionResource(id = R.dimen.spacing_regular))
+        ) {
+            Image(
+                painter = painterResource(id = avatarResForId(speaker.id)),
+                contentDescription = speaker.name,
+                contentScale = ContentScale.Crop,
+                modifier = Modifier
+                    .size(dimensionResource(id = R.dimen.avatar_size))
+                    .clip(CircleShape)
+            )
+            Column(
+                modifier = Modifier.padding(start = dimensionResource(id = R.dimen.spacing_regular))
+            ) {
+                Text(
+                    text = speaker.name,
+                    style = MaterialTheme.typography.h6
+                )
+                Text(
+                    text = speaker.company,
+                    style = MaterialTheme.typography.caption
+                )
+            }
+        }
+    }
 }
 
 @SuppressLint("DiscouragedApi")

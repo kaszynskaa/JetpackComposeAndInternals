@@ -147,23 +147,35 @@ enum class Corner {
 fun Modifier.alignToCorner(corner: Corner) = layout { measurable, constraints ->
     // Measure the composable
     val placeable = measurable.measure(constraints)
+
     layout(constraints.maxWidth, constraints.maxHeight) {
-        // Where the composable gets placed
         when (corner) {
             Corner.TopLeft -> {
-
+                placeable.placeRelative(
+                    x = 0,
+                    y = 0
+                )
             }
 
             Corner.TopRight -> {
-
+                placeable.placeRelative(
+                    x = constraints.maxWidth - placeable.width,
+                    y = 0
+                )
             }
 
             Corner.BottomLeft -> {
-
+                placeable.placeRelative(
+                    x = 0,
+                    y = constraints.maxHeight - placeable.height
+                )
             }
 
             Corner.BottomRight -> {
-
+                placeable.placeRelative(
+                    x = constraints.maxWidth - placeable.width,
+                    y = constraints.maxHeight - placeable.height
+                )
             }
         }
     }

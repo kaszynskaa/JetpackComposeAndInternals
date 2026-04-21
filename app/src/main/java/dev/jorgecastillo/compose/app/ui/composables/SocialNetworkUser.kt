@@ -13,8 +13,26 @@ import androidx.compose.ui.tooling.preview.Preview
 import androidx.compose.ui.unit.dp
 
 @Composable
-fun SocialNetworkUser(name: String, location: String, onFollow: () -> Unit) {
-    
+fun SocialNetworkUser(
+    name: String,
+    location: String,
+    onFollow: () -> Unit
+) {
+    Row(
+        verticalAlignment = Alignment.CenterVertically,
+        modifier = Modifier.padding(16.dp)
+    ) {
+        Column(
+            modifier = Modifier.weight(1f)
+        ) {
+            Text(text = name)
+            Text(text = location)
+        }
+
+        Button(onClick = onFollow) {
+            Text(text = "Follow")
+        }
+    }
 }
 
 @Composable

@@ -99,7 +99,8 @@ class Exercise8 {
                         SideEffect { firstRecompositionCounter.increment() }
 
                         MyRow {
-                            Text("Text is [read the CompositionLocal value here]")
+                            Text("Text is ${localTest1.current}")
+
                         }
                     }
 
@@ -133,7 +134,8 @@ class Exercise8 {
                         SideEffect { firstRecompositionCounter.increment() }
 
                         MyRow {
-                            Text("Text is [read the CompositionLocal value here]")
+                            Text("Text is ${localTest2.current}")
+
                         }
                     }
 
@@ -157,8 +159,11 @@ class Exercise8 {
     }
 }
 
-private val localTest1: ProvidableCompositionLocal<Int> = TODO()
-private val localTest2: ProvidableCompositionLocal<Int> = TODO()
+private val localTest1: ProvidableCompositionLocal<Int> =
+    compositionLocalOf { error("localTest1 not provided") }
+
+private val localTest2: ProvidableCompositionLocal<Int> =
+    staticCompositionLocalOf { error("localTest2 not provided") }
 
 val firstRecompositionCounter = RecompositionCounter()
 val secondRecompositionCounter = RecompositionCounter()
