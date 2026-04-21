@@ -15,8 +15,12 @@ import androidx.compose.ui.unit.dp
 import dev.jorgecastillo.compose.app.data.NameRepository
 import dev.jorgecastillo.compose.app.ui.theme.ComposeAndInternalsTheme
 
+import androidx.compose.runtime.*
+
 @Composable
 fun NameGenerator(repo: NameRepository) {
+    var name by remember { mutableStateOf(repo.next()) }
+
     Column(
         Modifier
             .fillMaxWidth()
@@ -25,12 +29,13 @@ fun NameGenerator(repo: NameRepository) {
     ) {
         Text(
             modifier = Modifier.testTag("name"),
-            text = "John Doe",
+            text = name,
             style = MaterialTheme.typography.h4
         )
+
         Button(
             modifier = Modifier.padding(top = 8.dp),
-            onClick = { }
+            onClick = { name = repo.next() }
         ) {
             Text("Generate")
         }

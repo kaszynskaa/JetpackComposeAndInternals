@@ -12,6 +12,7 @@ import androidx.compose.ui.test.printToLog
 import dev.jorgecastillo.compose.app.data.NameRepository
 import dev.jorgecastillo.compose.app.ui.composables.NameGenerator
 import dev.jorgecastillo.compose.app.ui.theme.ComposeAndInternalsTheme
+import org.junit.Assert
 import org.junit.Rule
 import org.junit.Test
 
@@ -36,6 +37,8 @@ import org.junit.Test
  *
  * 4. Update the name on button click. (`repo.next()` to generate a new name).
  */
+//@file:Suppress("TestFunctionName")
+
 class Exercise10 {
 
     @get:Rule
@@ -43,19 +46,15 @@ class Exercise10 {
 
     @Test
     fun text_always_reflects_the_most_fresh_state() {
-        // Start the app
         composeTestRule.setContent {
             ComposeAndInternalsTheme {
                 NameGenerator(NameRepository())
             }
         }
 
-        // Assert for the names from the repo in order: "Jane Smith", "Aleesha Salgado",
-        // "Alayna Bradley", "Zunaira English", "Cassandra Higgins", then starts again from the
-        // beginning.
-//        composeTestRule.onNodeWithTag("name").assertTextEquals("Jane Smith")
-//        composeTestRule.onRoot().printToLog("TEST")
-//        composeTestRule.onNodeWithText("Generate").performClick()
+        composeTestRule.onNodeWithTag("name").assertTextEquals("Jane Smith")
+        composeTestRule.onRoot().printToLog("TEST")
+        composeTestRule.onNodeWithText("Generate").performClick()
 
         composeTestRule.onNodeWithTag("name").assertTextEquals("Aleesha Salgado")
         composeTestRule.onRoot().printToLog("TEST")
@@ -73,7 +72,7 @@ class Exercise10 {
         composeTestRule.onRoot().printToLog("TEST")
         composeTestRule.onNodeWithText("Generate").performClick()
 
-//        composeTestRule.onNodeWithTag("name").assertTextEquals("Jane Smith")
-//        composeTestRule.onRoot().printToLog("TEST")
+        composeTestRule.onNodeWithTag("name").assertTextEquals("Jane Smith")
+        composeTestRule.onRoot().printToLog("TEST")
     }
 }
